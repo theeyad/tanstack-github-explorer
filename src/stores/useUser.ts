@@ -1,5 +1,17 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-export const useUser = create(() => ({
-  userName: "",
-}));
+interface UserState {
+  userName: string;
+  setUserName: (userName: string) => void;
+}
+
+export const userStore = create<UserState>()(
+  persist(
+    (set) => ({
+      userName: "",
+      setUserName: (userName: string) => set({ userName }),
+    }),
+    { name: "user-storage" },
+  ),
+);

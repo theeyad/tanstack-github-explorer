@@ -1,7 +1,7 @@
-import "./Navbar.css"
+import "./Header.css"
 import { Link } from "react-router";
 
-export default function Navbar() {
+export default function Header() {
   return (
     <nav className="bg-[#010409] w-full h-16 flex items-center px-4 text-white">
       <div className="logo">

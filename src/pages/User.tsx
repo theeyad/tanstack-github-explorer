@@ -1,32 +1,18 @@
 import { userStore } from "@/stores/useUser";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import { useUser } from "@/hooks/githubHooks";
 import { MagnifyingGlass } from "react-loader-spinner";
 import GithubUser from "@/components/GithubUser/GithubUser";
 
 export default function User() {
   const userName = userStore((state) => state.userName);
-  const token = import.meta.env.VITE_GITHUB_TOKEN;
-
-  const query = useQuery({
-    queryKey: ["user", userName],
-    queryFn: async () => {
-      const response = await axios.get(
-        `https://api.github.com/users/${userName}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
-      );
-      return response.data;
-    },
-    retry: 1,
-  });
+  const query = useUser(userName);
 
   return (
-    <div className="flex items-center justify-center w-full" style={{ minHeight: "calc(100vh - 64px)" }}>
-    {query.isLoading ? (
+    <div
+      className="flex items-center justify-center w-full"
+      style={{ minHeight: "calc(100vh - 64px)" }}
+    >
+      {query.isLoading ? (
         <MagnifyingGlass
           visible={true}
           height="80"
@@ -49,7 +35,6 @@ export default function User() {
           followers={query.data.followers}
           following={query.data.following}
           publicRepos={query.data.public_repos}
-          repos={query.data.repos_url}
         />
       ) : (
         <p>No user data found.</p>

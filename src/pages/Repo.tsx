@@ -1,28 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { userStore } from "@/stores/useUser";
 import { Link } from "react-router";
 import { MagnifyingGlass } from "react-loader-spinner";
 
-export default function Repos() {
+export default function Repo() {
   const userName = userStore((state) => state.userName);
-  const token = import.meta.env.VITE_GITHUB_TOKEN;
-
-  const repos = useQuery({
-    queryKey: ["repos", userName],
-    queryFn: async () => {
-      const response = await axios.get(
-        `https://api.github.com/users/${userName}/repos`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
-      );
-      return response.data;
-    },
-    retry: 1,
-  });
 
   return (
     <div className="repos">

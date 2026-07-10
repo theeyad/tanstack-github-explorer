@@ -1,11 +1,7 @@
 import { Link } from "react-router";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { useNavigate } from "react-router";
 import { Button } from "../ui/button";
 import { MagnifyingGlass } from "react-loader-spinner";
-
-const token = import.meta.env.VITE_GITHUB_TOKEN;
+import { useUserRepos } from "@/hooks/githubHooks";
 
 interface GithubUserProps {
   loginName: string;
@@ -16,7 +12,6 @@ interface GithubUserProps {
   followers: number;
   following: number;
   publicRepos: number;
-  repos: string;
 }
 
 export default function GithubUser({
@@ -28,24 +23,9 @@ export default function GithubUser({
   followers,
   following,
   publicRepos,
-  repos,
 }: GithubUserProps) {
-  const reposQuery = repos
-    ? useQuery({
-        queryKey: ["repos", loginName],
-        queryFn: async () => {
-          const response = await axios.get(repos, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          });
-          return response.data;
-        },
-        retry: 1,
-      })
-    : null;
-
-  const navigate = useNavigate();
+  const reposQuery = useUserRepos(loginName);
+  const repos = reposQuery.data?.pages.flatMap((page) => page) ?? [];
 
   return (
     <div className="github-user-grid grid grid-cols-1 md:grid-cols-6 lg:grid-cols-4 gap-6 px-6 my-12">
@@ -91,7 +71,7 @@ export default function GithubUser({
           <span className="text-white">{publicRepos}</span>
         </p>
         <div className="latest-repos grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          {reposQuery ? (
+          {repos ? (
             reposQuery.isLoading ? (
               <div
                 className="flex items-center justify-center w-full"
@@ -115,7 +95,7 @@ export default function GithubUser({
               >
                 <p>Error loading repositories.</p>
               </div>
-            ) : reposQuery.data.length === 0 ? (
+            ) : repos.length === 0 ? (
               <div
                 className="flex items-center justify-center w-full"
                 style={{ minHeight: "calc(100vh - 64px)" }}
@@ -123,10 +103,10 @@ export default function GithubUser({
                 <p>No repositories found.</p>
               </div>
             ) : (
-              reposQuery.data.slice(0, 6).map((repo: any) => (
+              repos.map((repo: any) => (
                 <Link
                   key={repo.id}
-                  to={repo.html_url}
+                  to={`/user/${loginName}/repo/${repo.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -149,9 +129,23 @@ export default function GithubUser({
         <div className="all-repos-btn mt-6 flex justify-center">
           <Button
             className="cursor-pointer px-4 py-6 bg-[#1f2328] hover:bg-[#262c36] transition-colors duration-300 text-center rounded-md"
-            onClick={() => navigate(`/user/${loginName}/repos`)}
+            onClick={() => reposQuery.fetchNextPage()}
+            disabled={!reposQuery.hasNextPage || reposQuery.isFetchingNextPage}
           >
-            View All Repositories
+            {reposQuery.isFetchingNextPage ? (
+              <MagnifyingGlass
+                visible={true}
+                height="40"
+                width="40"
+                ariaLabel="magnifying-glass-loading"
+                wrapperStyle={{}}
+                wrapperClass="magnifying-glass-wrapper"
+                glassColor="#c0efff"
+                color="#e15b64"
+              />
+            ) : (
+              `Load More Repositories`
+            )}
           </Button>
         </div>
       </div>

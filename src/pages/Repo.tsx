@@ -5,6 +5,7 @@ import { GoCopy } from "react-icons/go";
 import { IoIosDoneAll } from "react-icons/io";
 import { CiStar } from "react-icons/ci";
 import { Skeleton } from "@/components/ui/skeleton";
+import { repoLanguageColors } from "@/consts/consts";
 
 export default function Repo() {
   const { username, repoName } = useParams();
@@ -149,12 +150,11 @@ export default function Repo() {
                 (() => {
                   const langs = repoLanguagesQuery.data;
                   const totalBytes = Object.values(langs).reduce((a: any, b: any) => a + b, 0) as number;
-                  const colors = ["#e34c26", "#563d7c", "#f1e05a", "#3178c6", "#c6538c", "#b07219", "#89e051"];
                   return (
                     <div className="flex h-3 w-full rounded-full overflow-hidden">
                       {Object.entries(langs).map(([lang, bytes], idx) => {
                         const width = `${((bytes as number) / totalBytes) * 100}%`;
-                        const color = colors[idx % colors.length];
+                        const color = repoLanguageColors[idx % repoLanguageColors.length];
                         return (
                           <div
                             key={lang}

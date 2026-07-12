@@ -25,4 +25,52 @@ export async function fetchUserRepos(userName: string, page: number = 1) {
   return response.data;
 }
 
-export async function fetchRepo
+export async function fetchRepo(owner: string, repoName: string) {
+  const response = await axios.get(
+    `https://api.github.com/repos/${owner}/${repoName}`,
+    {
+      headers,
+    },
+  );
+  return response.data;
+}
+
+export async function starRepo(owner: string, repoName: string) {
+  const response = await axios.put(
+    `https://api.github.com/user/starred/${owner}/${repoName}`,
+    null,
+    { headers },
+  );
+  return response.data;
+}
+
+export async function unStarRepo(owner: string, repoName: string) {
+  const response = await axios.delete(
+    `https://api.github.com/user/starred/${owner}/${repoName}`,
+    { headers },
+  );
+  return response.data;
+}
+
+export async function checkIfRepoStarred(owner: string, repoName: string): Promise<boolean> {
+  try {
+    await axios.get(`https://api.github.com/user/starred/${owner}/${repoName}`, {
+      headers,
+    });
+    return true;
+  } catch (error: any) {
+    if (error.response && error.response.status === 404) {
+      return false;
+    }
+    throw error;
+  }
+}
+
+export async function fetchRepoLanguages(owner: string, repoName: string) {
+  const response = await axios.get(
+    `https://api.github.com/repos/${owner}/${repoName}/languages`,
+    { headers }
+  );
+  return response.data;
+}
+

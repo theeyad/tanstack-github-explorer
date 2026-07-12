@@ -1,7 +1,7 @@
 import { userStore } from "@/stores/useUser";
 import { useUser } from "@/hooks/githubHooks";
-import { MagnifyingGlass } from "react-loader-spinner";
 import GithubUser from "@/components/GithubUser/GithubUser";
+import UserProfileSkeleton from "@/components/skeletons/UserProfileSkeleton";
 
 export default function User() {
   const userName = userStore((state) => state.userName);
@@ -13,16 +13,7 @@ export default function User() {
       style={{ minHeight: "calc(100vh - 64px)" }}
     >
       {query.isLoading ? (
-        <MagnifyingGlass
-          visible={true}
-          height="80"
-          width="80"
-          ariaLabel="magnifying-glass-loading"
-          wrapperStyle={{}}
-          wrapperClass="magnifying-glass-wrapper"
-          glassColor="#c0efff"
-          color="#e15b64"
-        />
+        <UserProfileSkeleton />
       ) : query.isError ? (
         <p>Error loading user data.</p>
       ) : query.data ? (

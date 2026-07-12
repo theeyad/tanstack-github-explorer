@@ -10,7 +10,7 @@ export const userStore = create<UserState>()(
   persist(
     (set) => ({
       userName: "",
-      setUserName: (userName: string) => set({ userName }),
+      setUserName: (userName: string) => set({ userName: userName }),
     }),
     { name: "user-storage" },
   ),

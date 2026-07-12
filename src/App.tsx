@@ -4,12 +4,13 @@ import Home from "./pages/Home.tsx";
 import User from "./pages/User.tsx";
 import Repo from "./pages/Repo.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import Navbar from "./components/Header/Header.tsx";
+import Header from "./components/Header/Header.tsx";
 
 function App() {
+
   return (
     <>
-      <Navbar />
+      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/user/:username" element={<User />} />

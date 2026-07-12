@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "../ui/button";
 import { MagnifyingGlass } from "react-loader-spinner";
 import { useUserRepos } from "@/hooks/githubHooks";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface GithubUserProps {
   loginName: string;
@@ -26,6 +27,7 @@ export default function GithubUser({
 }: GithubUserProps) {
   const reposQuery = useUserRepos(loginName);
   const repos = reposQuery.data?.pages.flatMap((page) => page) ?? [];
+
 
   return (
     <div className="github-user-grid grid grid-cols-1 md:grid-cols-6 lg:grid-cols-4 gap-6 px-6 my-12">
@@ -73,21 +75,11 @@ export default function GithubUser({
         <div className="latest-repos grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           {repos ? (
             reposQuery.isLoading ? (
-              <div
-                className="flex items-center justify-center w-full"
-                style={{ minHeight: "calc(100vh - 64px)" }}
-              >
-                <MagnifyingGlass
-                  visible={true}
-                  height="80"
-                  width="80"
-                  ariaLabel="magnifying-glass-loading"
-                  wrapperStyle={{}}
-                  wrapperClass="magnifying-glass-wrapper"
-                  glassColor="#c0efff"
-                  color="#e15b64"
-                />
-              </div>
+              <>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <Skeleton key={i} className="h-32 w-full rounded-md bg-[#1f2328]" />
+                ))}
+              </>
             ) : reposQuery.isError ? (
               <div
                 className="flex items-center justify-center w-full"
@@ -107,8 +99,6 @@ export default function GithubUser({
                 <Link
                   key={repo.id}
                   to={`/user/${loginName}/repo/${repo.name}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   <div className="repo h-full bg-[#1f2328] hover:bg-[#262c36] transition-colors duration-300 p-4 rounded-md">
                     <h4 className="text-lg font-bold">{repo.name}</h4>

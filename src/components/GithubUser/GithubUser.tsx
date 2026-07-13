@@ -3,6 +3,7 @@ import { Button } from "../ui/button";
 import { MagnifyingGlass } from "react-loader-spinner";
 import { useUserRepos } from "@/hooks/githubHooks";
 import { Skeleton } from "@/components/ui/skeleton";
+import { numberOfReposPerTime } from "@/consts/consts";
 
 interface GithubUserProps {
   loginName: string;
@@ -75,7 +76,7 @@ export default function GithubUser({
           {repos ? (
             reposQuery.isLoading ? (
               <>
-                {Array.from({ length: 6 }).map((_, i) => (
+                {Array.from({ length: numberOfReposPerTime }).map((_, i) => (
                   <Skeleton key={i} className="h-32 w-full rounded-md bg-[#1f2328]" />
                 ))}
               </>

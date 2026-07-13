@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { numberOfReposPerTime } from "@/consts/consts";
 
 export default function UserProfileSkeleton() {
   return (
@@ -15,7 +16,7 @@ export default function UserProfileSkeleton() {
         <Skeleton className="h-8 w-1/3" />
         <Skeleton className="h-4 w-1/4" />
         <div className="latest-repos grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          {Array.from({ length: 6 }).map((_, i) => (
+          {Array.from({ length: numberOfReposPerTime }).map((_, i) => (
             <Skeleton key={i} className="h-32 w-full rounded-md bg-[#1f2328]" />
           ))}
         </div>

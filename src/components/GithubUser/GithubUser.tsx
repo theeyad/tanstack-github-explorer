@@ -26,8 +26,7 @@ export default function GithubUser({
   publicRepos,
 }: GithubUserProps) {
   const reposQuery = useUserRepos(loginName);
-  const repos = reposQuery.data?.pages.flatMap((page) => page) ?? [];
-
+  const repos = reposQuery.data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
     <div className="github-user-grid grid grid-cols-1 md:grid-cols-6 lg:grid-cols-4 gap-6 px-6 my-12">

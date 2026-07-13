@@ -22,7 +22,7 @@ export async function fetchUserRepos(userName: string, page: number = 1) {
       headers,
     },
   );
-  return response.data;
+  return { data: response.data, linkHeader: response.headers.link };
 }
 
 export async function fetchRepo(owner: string, repoName: string) {

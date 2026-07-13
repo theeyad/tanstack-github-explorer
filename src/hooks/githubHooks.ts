@@ -15,7 +15,6 @@ import {
   useMutation,
   useQueryClient,
 } from "@tanstack/react-query";
-import { numberOfReposPerTime } from "../consts/consts";
 
 interface mutationFn {
   owner: string;
@@ -37,9 +36,7 @@ export function useUserRepos(userName: string) {
     queryFn: ({ pageParam }) => fetchUserRepos(userName, pageParam),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
-      return lastPage.length === numberOfReposPerTime
-        ? allPages.length + 1
-        : undefined;
+      return lastPage.linkHeader?.includes('rel="next"') ? allPages.length + 1 : undefined
     },
     enabled: !!userName,
     placeholderData: keepPreviousData,
